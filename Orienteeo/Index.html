@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Orienteeo</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cabinet+Grotesk:wght@300;400;500;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="logo">Ori<span>enta</span></div>
+  <div class="hdr-right">
+    <button class="hdr-pill" id="hdr-pill" onclick="openSaved()">
+      <span class="dot" id="hdr-dot"></span>
+      <span id="hdr-txt">Mes formations</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Madagascar · Orientation 2025</div>
+      <h1 class="hero-h1">
+        <span class="line"><span>Trouve</span></span>
+        <span class="line"><span>ta <span class="italic">vraie</span></span></span>
+        <span class="line"><span>trajectoire.</span></span>
+      </h1>
+      <p class="hero-desc">
+        Entre ton budget, on te trouve les formations qui correspondent vraiment — pas juste celles qui font bonne figure dans un catalogue.
+      </p>
+    </div>
+
+    <div class="hero-right">
+      <div class="budget-widget">
+        <div class="bw-step">Étape 1 sur 1</div>
+        <div class="bw-title">Quel budget as-tu pour une année d'études ?</div>
+        <div class="bw-input-wrap">
+          <span class="bw-currency">Ar</span>
+          <input type="number" class="bw-input" id="bw-input" placeholder="1 500 000" min="0" step="50000"/>
+        </div>
+        <div class="bw-chips">
+          <button class="bw-chip" data-v="750000">750 K</button>
+          <button class="bw-chip" data-v="1000000">1 M</button>
+          <button class="bw-chip" data-v="1500000">1,5 M</button>
+          <button class="bw-chip" data-v="2000000">2 M</button>
+          <button class="bw-chip" data-v="3000000">3 M</button>
+        </div>
+        <button class="bw-cta" onclick="applyBudget()">
+          Explorer mes options
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-txt">Défiler</span>
+    <button class="scroll-arrow" onclick="scrollToMain()">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14m-7-7 7 7 7-7"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div id="main" style="display:none;">
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee" id="marquee-track"></div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters-bar">
+    <div class="cats" id="cats-row"></div>
+    <div class="filters-right">
+      <select class="sf" id="sf-ville"><option value="">Toutes les villes</option></select>
+      <select class="sf" id="sf-type">
+        <option value="">Tous types</option>
+        <option value="universitaire">Universitaire</option>
+        <option value="professionnelle">Professionnelle</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- META -->
+  <div class="results-meta">
+    <h2 class="results-title" id="res-title">Formations <em>disponibles</em></h2>
+    <span class="results-ct" id="res-ct"></span>
+  </div>
+
+  <!-- PROX BANNER -->
+  <div class="prox-banner" id="prox-banner">
+    <span class="prox-icon">✦</span>
+    <div class="prox-txt" id="prox-txt"></div>
+  </div>
+
+  <!-- ÉTAT VIDE -->
+  <div class="state-empty" id="state-empty">
+    <div class="se-inner">
+      <div class="se-icon">🔭</div>
+      <div class="se-label">Résultat de ta recherche</div>
+      <h2 class="se-title">Aucune formation<br><em>à ce budget exact.</em></h2>
+      <p class="se-sub">
+        On n'a rien trouvé à exactement <span class="se-budget-tag" id="se-bdg"></span>.<br>
+        Mais il y a des formations qui s'en approchent vraiment.
+      </p>
+      <div class="se-btns">
+        <button class="btn-primary" id="btn-suggest">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Oui, montre-moi les plus proches
+        </button>
+        <button class="btn-ghost" id="btn-skip">Non merci, je change mon budget</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRILLE -->
+  <div class="cards-grid" id="cards-grid"></div>
+
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<!-- DRAWER SAVED -->
+<div class="drawer" id="dwr-save">
+  <div class="dwr-hd">
+    <div class="dwr-title">Mes formations</div>
+    <button class="dwr-close" onclick="closeSaved()">✕</button>
+  </div>
+  <div class="dwr-body" id="dwr-save-body"></div>
+  <div class="dwr-ft" id="dwr-save-ft" style="display:none;">
+    <button class="btn-clr" onclick="clearAll()">Tout effacer</button>
+  </div>
+</div>
+
+<!-- DRAWER DETAIL -->
+<div class="drawer" id="dwr-detail">
+  <div class="dwr-hd">
+    <div class="dwr-title" id="dwr-det-title">Détails</div>
+    <button class="dwr-close" onclick="closeDetail()">✕</button>
+  </div>
+  <div class="dwr-body" id="dwr-det-body" style="padding:0;"></div>
+  <div class="dwr-ft">
+    <button class="det-cta" id="det-cta">
+      Sauvegarder cette formation
+    </button>
+  </div>
+</div>
+
+<!-- FAB -->
+<button class="fab" id="fab" onclick="openSaved()">
+  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+  <span class="fab-badge" id="fab-badge">0</span>
+</button>
+
+<div id="toasts"></div>
+
+<script src="fichier.js"></script>
+</body>
+</html>
